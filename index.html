@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Flix - Watch TV Shows & Movies</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header id="header">
+        <a href="#" class="logo"><i class="fas fa-play-circle"></i> MY FLIX</a>
+        <div class="nav-links">
+            <a href="#" class="nav-link active">Home</a>
+            <a href="#" class="nav-link">TV Shows</a>
+            <a href="#" class="nav-link">Movies</a>
+            <a href="#" class="nav-link">New & Popular</a>
+            <a href="#" class="nav-link">My List</a>
+        </div>
+        <div class="nav-icons">
+            <div class="search-container" id="search-container">
+                <input type="text" class="search-bar" id="search-bar" placeholder="Titles, people, genres">
+                <div class="search-results" id="search-results">
+                    </div>
+            </div>
+            <i class="fas fa-search" id="search-btn"></i>
+            <i class="fas fa-bell" id="notification-btn"></i>
+            <div class="notifications-dropdown" id="notifications-dropdown">
+                <div class="notification-item">
+                    <img src="https://image.tmdb.org/t/p/w200/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg" alt="New Episode">
+                    <div class="notification-content">
+                        <div class="notification-title">New Episode Available</div>
+                        <div class="notification-text">Stranger Things S4:E9 is now available</div>
+                        <div class="notification-time">2 hours ago</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <img src="https://image.tmdb.org/t/p/w200/q6725aR8Zs4IwGMXzZT8aC8lh41.jpg" alt="New Release">
+                    <div class="notification-content">
+                        <div class="notification-title">New Release</div>
+                        <div class="notification-text">Guardians of the Galaxy Vol. 3 is now streaming</div>
+                        <div class="notification-time">1 day ago</div>
+                    </div>
+                </div>
+                <div class="notification-item">
+                    <img src="https://image.tmdb.org/t/p/w200/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg" alt="Coming Soon">
+                    <div class="notification-content">
+                        <div class="notification-title">Coming Soon</div>
+                        <div class="notification-text">Spider-Man: Across the Spider-Verse arrives August 8</div>
+                        <div class="notification-time">2 days ago</div>
+                    </div>
+                </div>
+            </div>
+            <div class="profile" id="profile-btn">
+                <i class="fas fa-user"></i>
+                <div class="profile-dropdown" id="profile-dropdown">
+                    <a href="#" id="profile-link">Profile</a>
+                    <a href="#" id="account-link">Account</a>
+                    <a href="#" id="help-link">Help Center</a>
+                    <a href="#" id="signout-link">Sign out of My Flix</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="modal" id="login-modal">
+        <div class="login-modal">
+            <button class="modal-close" id="login-modal-close">&times;</button>
+            <h1 class="login-title">Sign In</h1>
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <input type="email" class="form-input" id="login-email" placeholder="Email or phone number" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-input" id="login-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-btn">Sign In</button>
+                <div class="login-help">
+                    <label>
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#">Need help?</a>
+                </div>
+            </form>
+            <div class="signup-now">
+                New to My Flix? <a href="#" id="signup-link">Sign up now</a>.
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-slider" id="hero-slider">
+            <div class="hero-slide active" style="background-image: url('https://image.tmdb.org/t/p/original/56v2KjBlU4XaOv9rVYEQypROD7P.jpg')">
+                <div class="hero-content">
+                    <h1 class="hero-title">Stranger Things</h1>
+                    <p class="hero-description">When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-play" data-title="Stranger Things"><i class="fas fa-play"></i> Play</button>
+                        <button class="btn btn-info" data-title="Stranger Things"><i class="fas fa-info-circle"></i> More Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: url('https://image.tmdb.org/t/p/original/qJ2tW6WMUDux911r6m7haRef0WH.jpg')">
+                <div class="hero-content">
+                    <h1 class="hero-title">The Dark Knight</h1>
+                    <p class="hero-description">Batman raises the stakes in his war on crime with the help of Lt. Jim Gordon and District Attorney Harvey Dent, facing his greatest challenge yet: the Joker.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-play" data-title="The Dark Knight"><i class="fas fa-play"></i> Play</button>
+                        <button class="btn btn-info" data-title="The Dark Knight"><i class="fas fa-info-circle"></i> More Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: url('https://image.tmdb.org/t/p/original/s3TBrRGB1iav7gFOCNx3H31MoES.jpg')">
+                <div class="hero-content">
+                    <h1 class="hero-title">Inception</h1>
+                    <p class="hero-description">A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-play" data-title="Inception"><i class="fas fa-play"></i> Play</button>
+                        <button class="btn btn-info" data-title="Inception"><i class="fas fa-info-circle"></i> More Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: url('https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg')">
+                <div class="hero-content">
+                    <h1 class="hero-title">Avengers: Endgame</h1>
+                    <p class="hero-description">After the devastating events of Infinity War, the Avengers assemble once more to reverse Thanos' actions and restore balance to the universe.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-play" data-title="Avengers: Endgame"><i class="fas fa-play"></i> Play</button>
+                        <button class="btn btn-info" data-title="Avengers: Endgame"><i class="fas fa-info-circle"></i> More Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-controls">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+            <div class="slider-dot" data-slide="3"></div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title">Popular on My Flix</h2>
+        <div class="content-row">
+            <div class="content-card" data-title="Stranger Things" data-description="When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl." data-image="https://image.tmdb.org/t/p/w300/49WJfeN0moxb9IPfGn8AIqMGskD.jpg" data-actors="Millie Bobby Brown, Finn Wolfhard, David Harbour" data-year="2016" data-rating="96%" data-duration="4 Seasons">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/49WJfeN0moxb9IPfGn8AIqMGskD.jpg" alt="Stranger Things">
+                <div class="card-info">
+                    <h3>Stranger Things</h3>
+                    <p>2016 • TV Show</p>
+                </div>
+            </div>
+            <div class="content-card" data-title="The Dark Knight" data-description="Batman raises the stakes in his war on crime with the help of Lt. Jim Gordon and District Attorney Harvey Dent, facing his greatest challenge yet: the Joker." data-image="https://image.tmdb.org/t/p/w300/qJ2tW6WMUDux911r6m7haRef0WH.jpg" data-actors="Christian Bale, Heath Ledger, Aaron Eckhart" data-year="2008" data-rating="94%" data-duration="2h 32m">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight">
+                <div class="card-info">
+                    <h3>The Dark Knight</h3>
+                    <p>2008 • Movie</p>
+                </div>
+            </div>
+            <div class="content-card" data-title="Inception" data-description="A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O." data-image="https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg" data-actors="Leonardo DiCaprio, Joseph Gordon-Levitt, Ellen Page" data-year="2010" data-rating="87%" data-duration="2h 28m">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg" alt="Inception">
+                <div class="card-info">
+                    <h3>Inception</h3>
+                    <p>2010 • Movie</p>
+                </div>
+            </div>
+            <div class="content-card" data-title="Avengers: Endgame" data-description="After the devastating events of Infinity War, the Avengers assemble once more to reverse Thanos' actions and restore balance to the universe." data-image="https://image.tmdb.org/t/p/w300/or06FN3Dka5tukK1e9sl16pB3iy.jpg" data-actors="Robert Downey Jr., Chris Evans, Scarlett Johansson" data-year="2019" data-rating="94%" data-duration="3h 1m">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/or06FN3Dka5tukK1e9sl16pB3iy.jpg" alt="Avengers: Endgame">
+                <div class="card-info">
+                    <h3>Avengers: Endgame</h3>
+                    <p>2019 • Movie</p>
+                </div>
+            </div>
+            <div class="content-card" data-title="Spider-Man: No Way Home" data-description="With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear." data-image="https://image.tmdb.org/t/p/w300/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg" data-actors="Tom Holland, Zendaya, Benedict Cumberbatch" data-year="2021" data-rating="93%" data-duration="2h 28m">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg" alt="Spider-Man: No Way Home">
+                <div class="card-info">
+                    <h3>Spider-Man: No Way Home</h3>
+                    <p>2021 • Movie</p>
+                </div>
+            </div>
+            <div class="content-card" data-title="The Witcher" data-description="Geralt of Rivia, a mutated monster-hunter for hire, journeys toward his destiny in a turbulent world where people often prove more wicked than beasts." data-image="https://image.tmdb.org/t/p/w300/7vjaCdMw15FEbXyLQTVa04URsPm.jpg" data-actors="Henry Cavill, Anya Chalotra, Freya Allan" data-year="2019" data-rating="82%" data-duration="3 Seasons">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/7vjaCdMw15FEbXyLQTVa04URsPm.jpg" alt="The Witcher">
+                <div class="card-info">
+                    <h3>The Witcher</h3>
+                    <p>2019 • TV Show</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title">Trending Now</h2>
+        <div class="content-row">
+            <div class="content-card large" data-title="Guardians of the Galaxy Vol. 3" data-description="Still reeling from the loss of Gamora, Peter Quill must rally his team to defend the universe and protect one of their own." data-image="https://image.tmdb.org/t/p/w300/nAbpLidFdbbi3efFQKMPQJkaZ1r.jpg" data-actors="Chris Pratt, Zoe Saldana, Dave Bautista" data-year="2023" data-rating="95%" data-duration="2h 30m">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/nAbpLidFdbbi3efFQKMPQJkaZ1r.jpg" alt="Guardians of the Galaxy Vol. 3">
+                <div class="card-info">
+                    <h3>Guardians of the Galaxy Vol. 3</h3>
+                    <p>2023 • Movie</p>
+                </div>
+            </div>
+            <div class="content-card large" data-title="John Wick: Chapter 4" data-description="John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances." data-image="https://image.tmdb.org/t/p/w300/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg" data-actors="Keanu Reeves, Donnie Yen, Bill Skarsgård" data-year="2023" data-rating="94%" data-duration="2h 49m">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg" alt="John Wick: Chapter 4">
+                <div class="card-info">
+                    <h3>John Wick: Chapter 4</h3>
+                    <p>2023 • Movie</p>
+                </div>
+            </div>
+            <div class="content-card large" data-title="The Super Mario Bros. Movie" data-description="A Brooklyn plumber named Mario travels through the Mushroom Kingdom with a princess named Peach and an anthropomorphic mushroom named Toad." data-image="https://image.tmdb.org/t/p/w300/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg" data-actors="Chris Pratt, Anya Taylor-Joy, Charlie Day" data-year="2023" data-rating="87%" data-duration="1h 32m">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg" alt="The Super Mario Bros. Movie">
+                <div class="card-info">
+                    <h3>The Super Mario Bros. Movie</h3>
+                    <p>2023 • Movie</p>
+                </div>
+            </div>
+            <div class="content-card large" data-title="The Last of Us" data-description="After a global pandemic destroys civilization, a hardened survivor takes charge of a 14-year-old girl who may be humanity's last hope." data-image="https://image.tmdb.org/t/p/w300/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg" data-actors="Pedro Pascal, Bella Ramsey, Gabriel Luna" data-year="2023" data-rating="96%" data-duration="1 Season">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg" alt="The Last of Us">
+                <div class="card-info">
+                    <h3>The Last of Us</h3>
+                    <p>2023 • TV Show</p>
+                </div>
+            </div>
+            <div class="content-card large" data-title="Wednesday" data-description="While attending Nevermore Academy, Wednesday Addams attempts to master her emerging psychic ability, thwart a killing spree and solve the mystery." data-image="https://www.google.com/url?sa=i&url=https%3A%2F%2Fencrypted-tbn0.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcQJOOBsSXu5RmCS5Y_hvl_g6zaznOgE6VD2Teh3dqqfeiTa00Vk&psig=AOvVaw2VLNvIWzs7WptninzUYm2c&ust=1764060068539000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCOjLxICyipEDFQAAAAAdAAAAABAE" data-actors="Jenna Ortega, Gwendoline Christie, Riki Lindhome" data-year="2022" data-rating="91%" data-duration="1 Season">
+                <img class="card-image" src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fencrypted-tbn0.gstatic.com%2Fimages%3Fq%3Dtbn%3AANd9GcQJOOBsSXu5RmCS5Y_hvl_g6zaznOgE6VD2Teh3dqqfeiTa00Vk&psig=AOvVaw2VLNvIWzs7WptninzUYm2c&ust=1764060068539000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCOjLxICyipEDFQAAAAAdAAAAABAE" alt="Wednesday">
+                <div class="card-info">
+                    <h3>Wednesday</h3>
+                    <p>2022 • TV Show</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <h2 class="section-title">My List</h2>
+        <div class="content-row">
+            <div class="content-card" data-title="Breaking Bad" data-description="A high school chemistry teacher diagnosed with inoperable lung cancer turns to manufacturing and selling methamphetamine in order to secure his family's future." data-image="https://image.tmdb.org/t/p/w300/ggFHVNu6YYI5L9pCfOacjizRGt.jpg" data-actors="Bryan Cranston, Aaron Paul, Anna Gunn" data-year="2008" data-rating="97%" data-duration="5 Seasons">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/ggFHVNu6YYI5L9pCfOacjizRGt.jpg" alt="Breaking Bad">
+                <div class="card-info">
+                    <h3>Breaking Bad</h3>
+                    <p>2008 • TV Show</p>
+                </div>
+            </div>
+            <div class="content-card" data-title="Interstellar" data-description="A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival." data-image="https://image.tmdb.org/t/p/w300/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" data-actors="Matthew McConaughey, Anne Hathaway, Jessica Chastain" data-year="2014" data-rating="87%" data-duration="2h 49m">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar">
+                <div class="card-info">
+                    <h3>Interstellar</h3>
+                    <p>2014 • Movie</p>
+                </div>
+            </div>
+            <div class="content-card" data-title="Game of Thrones" data-description="Nine noble families fight for control over the lands of Westeros, while an ancient enemy returns after being dormant for millennia." data-image="https://image.tmdb.org/t/p/w300/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg" data-actors="Emilia Clarke, Peter Dinklage, Kit Harington" data-year="2011" data-rating="85%" data-duration="8 Seasons">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg" alt="Game of Thrones">
+                <div class="card-info">
+                    <h3>Game of Thrones</h3>
+                    <p>2011 • TV Show</p>
+                </div>
+            </div>
+            <div class="content-card" data-title="The Shawshank Redemption" data-description="Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency." data-image="https://image.tmdb.org/t/p/w300/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg" data-actors="Tim Robbins, Morgan Freeman, Bob Gunton" data-year="1994" data-rating="95%" data-duration="2h 22m">
+                <img class="card-image" src="https://image.tmdb.org/t/p/w300/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg" alt="The Shawshank Redemption">
+                <div class="card-info">
+                    <h3>The Shawshank Redemption</h3>
+                    <p>1994 • Movie</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="movie-modal">
+        <div class="movie-modal-content">
+            <button class="modal-close" id="movie-modal-close">&times;</button>
+            <div class="modal-header" id="modal-header">
+                </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modal-title">Movie Title</h2>
+                <div class="modal-meta">
+                    <span id="modal-year">2023</span>
+                    <span id="modal-rating">96% Match</span>
+                    <span id="modal-duration">2h 18m</span>
+                </div>
+                <p class="modal-description" id="modal-description">Movie description will appear here.</p>
+                <div class="modal-cast" id="modal-cast">
+                    </div>
+                <div class="hero-buttons">
+                    <button class="btn btn-play" id="modal-play-btn"><i class="fas fa-play"></i> Play</button>
+                    <button class="btn btn-info" id="modal-add-btn"><i class="fas fa-plus"></i> My List</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="social-icons">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-youtube"></i>
+        </div>
+        <div class="footer-links">
+            <a href="#">Audio and Subtitles</a>
+            <a href="#">Audio Description</a>
+            <a href="#">Help Center</a>
+            <a href="#">Gift Cards</a>
+            <a href="#">Media Center</a>
+            <a href="#">Investor Relations</a>
+            <a href="#">Jobs</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy</a>
+            <a href="#">Legal Notices</a>
+            <a href="#">Cookie Preferences</a>
+            <a href="#">Corporate Information</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <p>© 2025 My Flix. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
